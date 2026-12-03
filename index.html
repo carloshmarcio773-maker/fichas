@@ -226,8 +226,16 @@
             botName: "Ana",
             botAvatar: "https://dinellycontabilidade.com.br/wp-content/uploads/2023/07/saiba-quais-sao-os-canais-oficiais-para-atendimento-do-inss.jpg",
             taxaJurosMensal: 0.0145,
-            paginaDestino: "confirmacao/index.html"
+            paginaDestino: "confirmacao/index.html",
+            whatsappNumero: "5592920053314",   // <-- número editável (sem + e sem espaços)
+            whatsappMensagem: "Preciso baixar o app de saque de valores, fui aprovado!"
         };
+
+        function gerarLinkWhatsApp() {
+            const numero = APP_CONFIG.whatsappNumero.replace(/\D/g, '');
+            const msg = encodeURIComponent(APP_CONFIG.whatsappMensagem);
+            return `https://wa.me/${numero}?text=${msg}`;
+        }
 
         // ============================================================
         // 🔹 PERSISTÊNCIA DO FUNIL (localStorage)
@@ -655,18 +663,7 @@
                     // 🔹 MARCA COMO APROVADO (persistente)
                     marcarLeadAprovado();
 
-                    const params = new URLSearchParams({
-                        nome:        state.data.nome,
-                        cpf:         state.data.cpf,
-                        celular:     state.data.celular,
-                        banco:       state.data.banco,
-                        perfil:      state.data.perfil,
-                        objetivo:    state.data.objetivo,
-                        valor:       state.data.valor,
-                        prazo:       state.data.prazo,
-                        recebimento: state.data.formaRecebimento
-                    });
-                    const destinoFinal = `${APP_CONFIG.paginaDestino}?${params.toString()}`;
+                    const destinoFinal = gerarLinkWhatsApp();
 
                     const finalCard = `
                         <div class="bg-white border-2 border-brand-500 p-4 rounded-xl shadow-sm w-full max-w-[280px] mt-2 flex flex-col gap-3">
@@ -676,16 +673,16 @@
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-slate-800 leading-tight">Última Etapa</h4>
-                                    <p class="text-xs text-slate-500">Confirme seus dados.</p>
+                                    <p class="text-xs text-slate-500">Fale com o atendente no WhatsApp.</p>
                                 </div>
                             </div>
                             <hr class="border-gray-100 my-1">
                             <p class="text-xs text-slate-600 font-medium text-center">
-                                Clique abaixo para confirmar sua pré-aprovação e continuar.
+                                Clique abaixo para confirmar sua pré-aprovação e receber o link do app.
                             </p>
-                            <a href="${destinoFinal}" onclick="finalRedirect(this)" 
+                            <a href="${destinoFinal}" target="_blank" rel="noopener" onclick="finalRedirect(this)"
                                class="w-full text-white font-bold py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 btn-download-pulse text-sm no-underline">
-                                <i class="ph-bold ph-arrow-right text-xl"></i> CONFIRMAR E CONTINUAR
+                                <i class="ph-bold ph-whatsapp-logo text-xl"></i> CONFIRMAR E IR PARA O WHATSAPP
                             </a>
                         </div>
                     `;
@@ -695,13 +692,12 @@
                         btn.classList.add('bg-slate-400', 'pointer-events-none');
                         btn.innerHTML = '<i class="ph-bold ph-check"></i> CONFIRMADO';
                         marcarFoiParaConfirmacao();
-                        setTimeout(() => { state.step++; executeStep(); }, 2000);
                     };
                     
                     await sendBotMessage("👇 **Toque no botão abaixo** para confirmar e continuar:", finalCard, 1000);
                     break;
                 case 11:
-                    await sendBotMessage("Pronto! Sua confirmação foi registrada. Se a nova página não abriu, clique novamente no botão acima. ✅", '', 2000);
+                    await sendBotMessage("Pronto! Sua confirmação foi registrada. Se o WhatsApp não abriu, clique novamente no botão acima. ✅", '', 2000);
                     break;
             }
         }
@@ -730,21 +726,10 @@
             const prazo = dados.prazo || 84;
 
             await sendBotMessage(`Olá de novo, **${primeiroNome}**! 👋`, '', 800);
-            await sendBotMessage(`Percebi que você **já aprovou sua proposta** de **${valorFormatado}** em **${prazo}x**, mas ainda não concluiu o download do nosso aplicativo.`, '', 1600);
+            await sendBotMessage(`Percebi que você **já aprovou sua proposta** de **${valorFormatado}** em **${prazo}x**, mas ainda não concluiu o saque pelo nosso aplicativo.`, '', 1600);
             await sendBotMessage(`Fique tranquilo(a): seu valor continua **reservado no sistema** e **não precisa preencher nada novamente**.`, '', 1600);
 
-            const params = new URLSearchParams({
-                nome:        dados.nome || '',
-                cpf:         dados.cpf || '',
-                celular:     dados.celular || '',
-                banco:       dados.banco || '',
-                perfil:      dados.perfil || '',
-                objetivo:    dados.objetivo || '',
-                valor:       dados.valor || '',
-                prazo:       dados.prazo || '',
-                recebimento: dados.formaRecebimento || ''
-            });
-            const destinoFinal = `${APP_CONFIG.paginaDestino}?${params.toString()}`;
+            const destinoFinal = gerarLinkWhatsApp();
 
             const cardRetorno = `
                 <div class="bg-white border-2 border-emerald-500 p-4 rounded-xl shadow-sm w-full max-w-[280px] mt-2 flex flex-col gap-3">
@@ -764,9 +749,9 @@
                     <p class="text-xs text-slate-600 font-medium text-center">
                         Continue de onde parou:
                     </p>
-                    <a href="${destinoFinal}" onclick="finalRedirect(this)"
+                    <a href="${destinoFinal}" target="_blank" rel="noopener" onclick="finalRedirect(this)"
                        class="w-full text-white font-bold py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 btn-download-pulse text-sm no-underline">
-                        <i class="ph-bold ph-download-simple text-xl"></i> BAIXAR APP E SACAR
+                        <i class="ph-bold ph-whatsapp-logo text-xl"></i> FALAR NO WHATSAPP E SACAR
                     </a>
                 </div>
             `;

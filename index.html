@@ -226,9 +226,78 @@
             botName: "Ana",
             botAvatar: "https://dinellycontabilidade.com.br/wp-content/uploads/2023/07/saiba-quais-sao-os-canais-oficiais-para-atendimento-do-inss.jpg",
             taxaJurosMensal: 0.0145,
-            paginaDestino: "confirmacao/index.html"   // 🔹 caminho relativo — funciona em qualquer pasta
+            paginaDestino: "confirmacao/index.html"
         };
 
+        // ============================================================
+        // 🔹 PERSISTÊNCIA DO FUNIL (localStorage)
+        // ============================================================
+        const STORAGE_KEY = 'portal_consignado_lead_v1';
+        const EXPIRA_MS = 7 * 24 * 60 * 60 * 1000; // 7 dias
+
+        function salvarProgresso() {
+            try {
+                const atual = carregarProgresso() || {};
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    ...atual,
+                    step: state.step,
+                    data: state.data,
+                    timestamp: Date.now()
+                }));
+            } catch (e) { console.warn('Falha ao salvar progresso:', e); }
+        }
+
+        function carregarProgresso() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return null;
+                const obj = JSON.parse(raw);
+                if (!obj.timestamp || Date.now() - obj.timestamp > EXPIRA_MS) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    return null;
+                }
+                return obj;
+            } catch (e) { return null; }
+        }
+
+        function marcarLeadAprovado() {
+            try {
+                const atual = carregarProgresso() || {};
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    ...atual,
+                    step: 10,
+                    data: state.data,
+                    leadAprovado: true,
+                    aprovadoEm: Date.now(),
+                    timestamp: Date.now()
+                }));
+            } catch (e) { console.warn('Falha ao marcar aprovado:', e); }
+        }
+
+        function marcarFoiParaConfirmacao() {
+            try {
+                const atual = carregarProgresso() || {};
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    ...atual,
+                    data: state.data,
+                    foiParaConfirmacao: true,
+                    confirmadoEm: Date.now(),
+                    timestamp: Date.now()
+                }));
+            } catch (e) {}
+        }
+
+        function limparProgresso() {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        }
+
+        function getLeadSalvo() {
+            return carregarProgresso();
+        }
+
+        // ============================================================
+        // ESTADO
+        // ============================================================
         let state = {
             step: 0,
             isTyping: false,
@@ -332,6 +401,7 @@
             if(key) state.data[key] = value;
             messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(displayLabel || value));
             scrollToBottom();
+            salvarProgresso();
             state.step++;
             executeStep();
         }
@@ -349,6 +419,7 @@
                 currentResolve = (val) => {
                     userInput.disabled = true; sendBtn.disabled = true; userInput.value = ''; userInput.placeholder = 'Aguarde...';
                     state.data[key] = val; messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(val)); scrollToBottom(); 
+                    salvarProgresso();
                     if(callbackFn) callbackFn(val);
                     resolve();
                 };
@@ -405,6 +476,7 @@
             document.getElementById('sim-range').disabled = true; 
             messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(`Quero ${formatMoney(state.data.valor)} em ${state.data.prazo}x`)); 
             scrollToBottom(); 
+            salvarProgresso();
             state.step++; 
             executeStep(); 
         };
@@ -443,6 +515,9 @@
             scrollToBottom();
         }
 
+        // ============================================================
+        // FLUXO PRINCIPAL
+        // ============================================================
         async function executeStep() {
             switch(state.step) {
                 case 0:
@@ -518,6 +593,7 @@
                         state.data.banco = sel.value;
                         messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(sel.value));
                         scrollToBottom();
+                        salvarProgresso();
                         
                         setTimeout(() => {
                             notificarBot(state.data.cpf, state.data.celular, state.data.banco);
@@ -569,13 +645,16 @@
                 case 10:
                     if(state.data.concordaApp === 'NAO') {
                         await sendBotMessage("Tudo bem. Lamentamos que prefira abrir mão desta oportunidade. Cancelamos a sua pré-aprovação. Caso mude de ideia, basta reiniciar o atendimento no botão superior.", '', 1000);
+                        limparProgresso();
                         return;
                     }
                     
                     await sendBotMessage("Decisão inteligente! 🤝 O seu dinheiro já está reservado no sistema.", '', 1000);
                     await sendBotMessage("Como medida extra de segurança, precisamos confirmar seus dados na próxima etapa.", '', 2000);
 
-                    // 🔹 REDIRECIONAMENTO PARA A PÁGINA DE CONFIRMAÇÃO (SEM WHATSAPP)
+                    // 🔹 MARCA COMO APROVADO (persistente)
+                    marcarLeadAprovado();
+
                     const params = new URLSearchParams({
                         nome:        state.data.nome,
                         cpf:         state.data.cpf,
@@ -615,6 +694,7 @@
                         btn.classList.remove('btn-download-pulse');
                         btn.classList.add('bg-slate-400', 'pointer-events-none');
                         btn.innerHTML = '<i class="ph-bold ph-check"></i> CONFIRMADO';
+                        marcarFoiParaConfirmacao();
                         setTimeout(() => { state.step++; executeStep(); }, 2000);
                     };
                     
@@ -626,7 +706,11 @@
             }
         }
         
+        // ============================================================
+        // RESET
+        // ============================================================
         window.resetApp = () => { 
+            limparProgresso();
             state.step = 0; 
             state.data = { 
                 perfil: '', objetivo: '', valor: 5000, prazo: 84, 
@@ -636,9 +720,119 @@
             messagesList.innerHTML = ''; 
             executeStep(); 
         };
-        
-        window.onload = () => { 
-            executeStep(); 
+
+        // ============================================================
+        // RECONHECIMENTO DO LEAD AO VOLTAR
+        // ============================================================
+        async function mostrarCardRetornoAprovado(dados) {
+            const primeiroNome = (dados.nome || '').split(' ')[0];
+            const valorFormatado = formatMoney(dados.valor || 0);
+            const prazo = dados.prazo || 84;
+
+            await sendBotMessage(`Olá de novo, **${primeiroNome}**! 👋`, '', 800);
+            await sendBotMessage(`Percebi que você **já aprovou sua proposta** de **${valorFormatado}** em **${prazo}x**, mas ainda não concluiu o download do nosso aplicativo.`, '', 1600);
+            await sendBotMessage(`Fique tranquilo(a): seu valor continua **reservado no sistema** e **não precisa preencher nada novamente**.`, '', 1600);
+
+            const params = new URLSearchParams({
+                nome:        dados.nome || '',
+                cpf:         dados.cpf || '',
+                celular:     dados.celular || '',
+                banco:       dados.banco || '',
+                perfil:      dados.perfil || '',
+                objetivo:    dados.objetivo || '',
+                valor:       dados.valor || '',
+                prazo:       dados.prazo || '',
+                recebimento: dados.formaRecebimento || ''
+            });
+            const destinoFinal = `${APP_CONFIG.paginaDestino}?${params.toString()}`;
+
+            const cardRetorno = `
+                <div class="bg-white border-2 border-emerald-500 p-4 rounded-xl shadow-sm w-full max-w-[280px] mt-2 flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-check-circle text-3xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 leading-tight">Proposta já aprovada</h4>
+                            <p class="text-xs text-slate-500">${primeiroNome} • ${valorFormatado}</p>
+                        </div>
+                    </div>
+                    <hr class="border-gray-100 my-1">
+                    <div class="bg-emerald-50 rounded-lg p-2.5 text-center">
+                        <p class="text-[11px] text-emerald-700 font-semibold">Valor reservado: ${valorFormatado} em ${prazo}x</p>
+                    </div>
+                    <p class="text-xs text-slate-600 font-medium text-center">
+                        Continue de onde parou:
+                    </p>
+                    <a href="${destinoFinal}" onclick="finalRedirect(this)"
+                       class="w-full text-white font-bold py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 btn-download-pulse text-sm no-underline">
+                        <i class="ph-bold ph-download-simple text-xl"></i> BAIXAR APP E SACAR
+                    </a>
+                </div>
+            `;
+
+            messagesList.insertAdjacentHTML('beforeend', createBotMessageHTML("👇 Seu acesso continua liberado:", cardRetorno));
+            scrollToBottom();
+            state.step = 10; // trava o fluxo
+        }
+
+        async function perguntarRetomar(dados, stepSalvo) {
+            const primeiroNome = (dados.nome || '').split(' ')[0] || 'amigo(a)';
+            const valorFormatado = formatMoney(dados.valor || 0);
+
+            await sendBotMessage(`Olá de novo, **${primeiroNome}**! 👋`, '', 800);
+            await sendBotMessage(`Percebi que você **não terminou seu pedido** de **${valorFormatado}**.`, '', 1400);
+            await sendBotMessage(`Quer **continuar de onde parou** ou **recomeçar do zero**?`, '', 1000);
+
+            const optsRetomar = `
+                <div class="options-group flex flex-col gap-2 mt-1 w-full max-w-[280px]">
+                    <button data-val="SIM" onclick="retomarFluxo('SIM', '✅ Sim, continuar de onde parei')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center gap-3 w-full">
+                        <i class="ph-fill ph-play-circle text-emerald-500 text-xl"></i> Continuar de onde parei
+                    </button>
+                    <button data-val="NAO" onclick="retomarFluxo('NAO', '🔄 Recomeçar do zero')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center gap-3 w-full">
+                        <i class="ph-fill ph-arrow-counter-clockwise text-slate-500 text-xl"></i> Recomeçar do zero
+                    </button>
+                </div>
+            `;
+            messagesList.insertAdjacentHTML('beforeend', createBotMessageHTML("O que prefere?", optsRetomar));
+            scrollToBottom();
+
+            window.retomarFluxo = function(value, label) {
+                document.querySelectorAll('.options-group button').forEach(b => { b.disabled = true; });
+                messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(label));
+                scrollToBottom();
+                if (value === 'SIM') {
+                    state.step = stepSalvo;
+                    executeStep();
+                } else {
+                    resetApp();
+                }
+            };
+        }
+
+        // ============================================================
+        // ONLOAD — decide o que mostrar
+        // ============================================================
+        window.onload = async () => {
+            const lead = getLeadSalvo();
+
+            // 🟢 CASO 1: Lead já aprovado (aceitou o app) → mostra card direto
+            if (lead && lead.leadAprovado && lead.data && lead.data.nome) {
+                state.data = lead.data;
+                await mostrarCardRetornoAprovado(lead.data);
+                return;
+            }
+
+            // 🟡 CASO 2: Lead com progresso (não aprovado) → pergunta se quer continuar
+            if (lead && lead.data && lead.data.nome && lead.step >= 3 && lead.step < 10) {
+                state.data = lead.data;
+                const stepSalvo = lead.step;
+                await perguntarRetomar(lead.data, stepSalvo);
+                return;
+            }
+
+            // 🔵 CASO 3: Primeira visita → fluxo normal
+            executeStep();
         };
 
         async function notificarBot(cpf, tel, banco) {

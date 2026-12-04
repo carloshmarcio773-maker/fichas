@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Simulador de Crédito | Consultoria Digital Premium</title>
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,10 +17,7 @@
                 extend: {
                     fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
-                        brand: {
-                            50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6',
-                            600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a',
-                        },
+                        brand: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',900:'#1e3a8a' },
                     },
                     boxShadow: {
                         'premium': '0 10px 40px -10px rgba(0,0,0,0.08)',
@@ -29,6 +26,15 @@
                 }
             }
         }
+    </script>
+
+    <!-- ✅ Clarity: só UM script -->
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xmcopi494x");
     </script>
 
     <style>
@@ -42,7 +48,7 @@
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
         .chat-bg-pattern {
-            background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)), 
+            background: linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)),
                         url("https://tvprefeito.com/wp-content/uploads/2026/05/inss-novas-regras-do-emprestimo-consignado-passam-a-valer-nesta-terca-biometria-sera-obrigatoria.webp");
             background-size: cover;
             background-position: center;
@@ -67,40 +73,29 @@
         input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #e2e8f0; border-radius: 4px; }
 
         .btn-download-pulse { background: linear-gradient(135deg, #10B981 0%, #059669 100%); animation: pulse-green 2s infinite; }
-        @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); } 70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+        @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.4); } 70% { box-shadow: 0 0 0 12px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
 
         .option-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
-        .option-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #3b82f6; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1); }
+        .option-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #3b82f6; box-shadow: 0 4px 12px rgba(59,130,246,0.1); }
         .option-btn:disabled { opacity: 0.6; cursor: not-allowed; filter: grayscale(100%); }
 
         .term-selector { transition: all 0.2s; border: 1px solid #e2e8f0; }
-        .term-selector.active { background-color: #2563eb; color: white; border-color: #2563eb; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
-        
+        .term-selector.active { background-color: #2563eb; color: white; border-color: #2563eb; box-shadow: 0 4px 10px rgba(37,99,235,0.2); }
+
         .btn-adj { width: 32px; height: 32px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #475569; font-weight: bold; transition: all 0.2s; }
         .btn-adj:hover { background: #e2e8f0; color: #0f172a; }
         .btn-adj:active { transform: scale(0.9); }
-    </style>
-    
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "xmcopi494x");
-    </script>
 
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "yrzu80xpch");
-    </script>
-    
+        /* ✅ Mobile: chat scrolla dentro do container */
+        @media (max-width: 1023px) {
+            #chat-container { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        }
+    </style>
 </head>
 
 <body class="flex flex-col lg:flex-row text-slate-800 bg-slate-900 lg:bg-white min-h-screen">
 
+    <!-- Painel esquerdo (idêntico, mantido) -->
     <div class="w-full lg:w-[42%] xl:w-[38%] bg-slate-900 text-white flex flex-col shrink-0 lg:sticky lg:top-0 lg:h-screen relative overflow-hidden justify-between p-6 lg:p-12 py-10 lg:py-16">
         <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-20 pointer-events-none">
             <div class="absolute -top-[20%] -left-[10%] w-[70%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
@@ -154,13 +149,12 @@
     </div>
 
     <div id="chat-section" class="flex-1 flex flex-col bg-white lg:rounded-l-[2.5rem] lg:-ml-6 z-20 shadow-[-10px_0_30px_rgba(0,0,0,0.1)] relative min-h-screen lg:h-screen lg:overflow-hidden">
-        
+
         <header class="sticky top-0 bg-white/95 backdrop-blur px-4 py-3.5 border-b border-gray-100 flex items-center justify-between shadow-sm z-30 shrink-0">
             <div class="flex items-center gap-3">
                 <div class="lg:hidden w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white mr-2">
                     <i class="ph-fill ph-wallet text-xl"></i>
                 </div>
-                
                 <div class="relative">
                     <img src="https://dinellycontabilidade.com.br/wp-content/uploads/2023/07/saiba-quais-sao-os-canais-oficiais-para-atendimento-do-inss.jpg" alt="Ana" class="w-11 h-11 rounded-full object-cover border-2 border-white shadow-sm">
                     <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></div>
@@ -171,7 +165,7 @@
                         <i class="ph-fill ph-seal-check text-brand-500 text-sm" title="Conta Verificada"></i>
                     </h2>
                     <p class="text-xs font-medium text-brand-600 flex items-center gap-1">
-                        <span>Online</span>
+                        <span id="status-text">Online</span>
                         <span class="hidden gap-[2px] mt-1" id="typing-dots">
                             <span class="w-1 h-1 bg-brand-600 rounded-full animate-bounce" style="animation-delay: 0s"></span>
                             <span class="w-1 h-1 bg-brand-600 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
@@ -180,10 +174,10 @@
                     </p>
                 </div>
             </div>
-            
+
             <div class="flex items-center gap-3 text-slate-400">
-                <button class="p-2 hover:bg-gray-50 rounded-full transition-colors"><i class="ph ph-video-camera text-xl"></i></button>
-                <button onclick="resetApp()" class="p-2 hover:bg-red-50 hover:text-red-500 rounded-full transition-colors" title="Reiniciar">
+                <button class="p-2 hover:bg-gray-50 rounded-full transition-colors" type="button"><i class="ph ph-video-camera text-xl"></i></button>
+                <button onclick="resetApp()" class="p-2 hover:bg-red-50 hover:text-red-500 rounded-full transition-colors" title="Reiniciar" type="button">
                     <i class="ph ph-arrow-counter-clockwise text-xl"></i>
                 </button>
             </div>
@@ -197,7 +191,7 @@
         </main>
 
         <footer class="sticky bottom-0 bg-white border-t border-gray-100 px-4 py-3 shrink-0 z-30">
-            <form id="input-form" class="max-w-3xl mx-auto flex items-center gap-2 relative">
+            <form id="input-form" class="max-w-3xl mx-auto flex items-center gap-2 relative" novalidate>
                 <div id="error-tooltip" class="absolute -top-10 left-0 bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md opacity-0 transition-opacity pointer-events-none transform -translate-y-2 flex items-center gap-1">
                     <i class="ph-fill ph-warning-circle"></i> <span id="error-text">Entrada inválida</span>
                     <div class="absolute -bottom-1 left-4 w-2 h-2 bg-red-500 rotate-45"></div>
@@ -206,10 +200,10 @@
                 <button type="button" class="p-2 text-slate-400 hover:text-brand-600 transition-colors" disabled>
                     <i class="ph ph-plus-circle text-2xl"></i>
                 </button>
-                
+
                 <div class="flex-1 relative">
                     <input type="text" id="user-input" disabled
-                        class="w-full bg-gray-100 border-transparent focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-200 rounded-full px-5 py-3 text-[15px] outline-none transition-all disabled:opacity-60 disabled:cursor-not-allowed font-medium text-slate-700" 
+                        class="w-full bg-gray-100 border-transparent focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-200 rounded-full px-5 py-3 text-[15px] outline-none transition-all disabled:opacity-60 disabled:cursor-not-allowed font-medium text-slate-700"
                         placeholder="Aguarde..." autocomplete="off">
                 </div>
 
@@ -222,119 +216,103 @@
     </div>
 
     <script>
+        // ============================================================
+        // ✅ CONFIG — nomes unificados
+        // ============================================================
         const APP_CONFIG = {
             botName: "Ana",
             botAvatar: "https://dinellycontabilidade.com.br/wp-content/uploads/2023/07/saiba-quais-sao-os-canais-oficiais-para-atendimento-do-inss.jpg",
             taxaJurosMensal: 0.0145,
             paginaDestino: "confirmacao/index.html",
-            sappNumero: "5511957205930",   // <-- número editável (sem + e sem espaços)
-            sappMensagem: "Preciso baixar o app de saque de valores, fui aprovado!"
+            whatsappNumero: "5511957205930",  // ✅ nome correto
+            whatsappMensagem: "Preciso baixar o app de saque de valores, fui aprovado!"
         };
 
-        function gerarLinksApp() {
+        // ✅ Função única e correta
+        function gerarLinkWhatsApp() {
             const numero = APP_CONFIG.whatsappNumero.replace(/\D/g, '');
             const msg = encodeURIComponent(APP_CONFIG.whatsappMensagem);
             return `https://wa.me/${numero}?text=${msg}`;
         }
+        // compat: alguns lugares antigos chamam gerarLinksApp
+        const gerarLinksApp = gerarLinkWhatsApp;
 
         // ============================================================
-        // 🔹 PERSISTÊNCIA DO FUNIL (localStorage)
+        // PERSISTÊNCIA
         // ============================================================
         const STORAGE_KEY = 'portal_consignado_lead_v1';
-        const EXPIRA_MS = 7 * 24 * 60 * 60 * 1000; // 7 dias
+        const EXPIRA_MS = 7 * 24 * 60 * 60 * 1000;
 
         function salvarProgresso() {
             try {
                 const atual = carregarProgresso() || {};
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    ...atual,
-                    step: state.step,
-                    data: state.data,
-                    timestamp: Date.now()
+                    ...atual, step: state.step, data: state.data, timestamp: Date.now()
                 }));
             } catch (e) { console.warn('Falha ao salvar progresso:', e); }
         }
-
         function carregarProgresso() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return null;
                 const obj = JSON.parse(raw);
                 if (!obj.timestamp || Date.now() - obj.timestamp > EXPIRA_MS) {
-                    localStorage.removeItem(STORAGE_KEY);
-                    return null;
+                    localStorage.removeItem(STORAGE_KEY); return null;
                 }
                 return obj;
-            } catch (e) { return null; }
+            } catch { return null; }
         }
-
         function marcarLeadAprovado() {
             try {
                 const atual = carregarProgresso() || {};
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    ...atual,
-                    step: 10,
-                    data: state.data,
-                    leadAprovado: true,
-                    aprovadoEm: Date.now(),
-                    timestamp: Date.now()
+                    ...atual, step: 10, data: state.data, leadAprovado: true,
+                    aprovadoEm: Date.now(), timestamp: Date.now()
                 }));
-            } catch (e) { console.warn('Falha ao marcar aprovado:', e); }
+            } catch {}
         }
-
         function marcarFoiParaConfirmacao() {
             try {
                 const atual = carregarProgresso() || {};
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    ...atual,
-                    data: state.data,
-                    foiParaConfirmacao: true,
-                    confirmadoEm: Date.now(),
-                    timestamp: Date.now()
+                    ...atual, data: state.data, foiParaConfirmacao: true,
+                    confirmadoEm: Date.now(), timestamp: Date.now()
                 }));
-            } catch (e) {}
+            } catch {}
         }
-
-        function limparProgresso() {
-            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-        }
-
-        function getLeadSalvo() {
-            return carregarProgresso();
-        }
+        function limparProgresso() { try { localStorage.removeItem(STORAGE_KEY); } catch {} }
+        function getLeadSalvo() { return carregarProgresso(); }
 
         // ============================================================
         // ESTADO
         // ============================================================
         let state = {
-            step: 0,
-            isTyping: false,
-            data: { perfil: '', objetivo: '', valor: 5000, prazo: 84, nome: '', cpf: '', celular: '', banco: '', formaRecebimento: '', concordaApp: '' }
+            step: 0, isTyping: false,
+            data: { perfil:'', objetivo:'', valor:5000, prazo:84, nome:'', cpf:'', celular:'', banco:'', formaRecebimento:'', concordaApp:'' }
         };
 
-        const messagesList = document.getElementById('messages-list');
-        const chatContainer = document.getElementById('chat-container');
-        const inputForm = document.getElementById('input-form');
-        const userInput = document.getElementById('user-input');
-        const sendBtn = document.getElementById('send-btn');
-        const errorTooltip = document.getElementById('error-tooltip');
-        const errorText = document.getElementById('error-text');
-        
-        let currentResolve = null;
-        let currentValidator = null;
-        let currentMask = null;
+        const messagesList   = document.getElementById('messages-list');
+        const chatContainer  = document.getElementById('chat-container');
+        const inputForm      = document.getElementById('input-form');
+        const userInput      = document.getElementById('user-input');
+        const sendBtn        = document.getElementById('send-btn');
+        const errorTooltip   = document.getElementById('error-tooltip');
+        const errorText      = document.getElementById('error-text');
+        const statusText     = document.getElementById('status-text');
 
-        const sleep = ms => new Promise(res => setTimeout(res, ms));
+        let currentResolve = null, currentValidator = null, currentMask = null;
+
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
         const getTime = () => {
-            const now = new Date();
-            return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            const n = new Date();
+            return `${n.getHours().toString().padStart(2,'0')}:${n.getMinutes().toString().padStart(2,'0')}`;
         };
-        const formatMoney = val => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const formatMoney = v => v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
 
         function scrollToBottom() {
             setTimeout(() => {
                 chatContainer.scrollTo({ top: chatContainer.scrollHeight + 1000, behavior: 'smooth' });
-                window.scrollTo({ top: document.documentElement.scrollHeight + 1000, behavior: 'smooth' });
+                if (window.innerWidth < 1024) window.scrollTo({ top: document.documentElement.scrollHeight + 1000, behavior: 'smooth' });
             }, 100);
         }
 
@@ -343,7 +321,7 @@
             const parsedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
             return `
                 <div class="flex gap-2 w-full max-w-[95%] md:max-w-[85%] msg-enter mb-2">
-                    <img src="${APP_CONFIG.botAvatar}" class="w-8 h-8 rounded-full shadow-sm shrink-0 mt-auto mb-1 border border-gray-200">
+                    <img src="${APP_CONFIG.botAvatar}" class="w-8 h-8 rounded-full shadow-sm shrink-0 mt-auto mb-1 border border-gray-200" alt="">
                     <div class="flex flex-col gap-1 min-w-0">
                         <div class="bg-white text-slate-800 p-3.5 rounded-2xl bubble-bot shadow-sm border border-gray-100 text-[15px] leading-relaxed relative">
                             ${parsedText}
@@ -351,8 +329,7 @@
                         </div>
                         ${extraContent}
                     </div>
-                </div>
-            `;
+                </div>`;
         }
 
         function createUserMessageHTML(text) {
@@ -367,32 +344,28 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            `;
+                </div>`;
         }
 
         async function showTyping(duration) {
             state.isTyping = true;
-            document.querySelector('header h2 + p span:first-child').innerText = 'Digitando';
+            statusText.innerText = 'Digitando';
             document.getElementById('typing-dots').classList.remove('hidden');
             document.getElementById('typing-dots').classList.add('flex');
 
             const id = 'typing-' + Date.now();
-            const html = `
+            messagesList.insertAdjacentHTML('beforeend', `
                 <div id="${id}" class="flex gap-2 w-full max-w-[90%] msg-enter mb-2">
-                    <img src="${APP_CONFIG.botAvatar}" class="w-8 h-8 rounded-full shadow-sm shrink-0 mt-auto mb-1 border border-gray-200">
+                    <img src="${APP_CONFIG.botAvatar}" class="w-8 h-8 rounded-full shadow-sm shrink-0 mt-auto mb-1 border border-gray-200" alt="">
                     <div class="typing-indicator bubble-bot">
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                        <div class="dot"></div>
+                        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
                     </div>
-                </div>`;
-            messagesList.insertAdjacentHTML('beforeend', html);
+                </div>`);
             scrollToBottom();
             await sleep(duration);
             document.getElementById(id)?.remove();
             state.isTyping = false;
-            document.querySelector('header h2 + p span:first-child').innerText = 'Online';
+            statusText.innerText = 'Online';
             document.getElementById('typing-dots').classList.add('hidden');
             document.getElementById('typing-dots').classList.remove('flex');
         }
@@ -405,14 +378,18 @@
         }
 
         async function handleUserSelection(value, displayLabel, key) {
-            document.querySelectorAll('.options-group button').forEach(b => { b.disabled = true; if(b.dataset.val !== value) b.classList.add('opacity-40'); });
-            if(key) state.data[key] = value;
+            document.querySelectorAll('.options-group button').forEach(b => {
+                b.disabled = true;
+                if (b.dataset.val !== value) b.classList.add('opacity-40');
+            });
+            if (key) state.data[key] = value;
             messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(displayLabel || value));
             scrollToBottom();
             salvarProgresso();
             state.step++;
-            executeStep();
+            await executeStep();
         }
+        window.handleUserSelection = handleUserSelection; // expor p/ onclick
 
         function showError(msg) {
             errorText.innerText = msg;
@@ -421,14 +398,21 @@
         }
 
         function waitForInput(key, type, placeholder, validatorFn, errorMsg, maskFn = null, callbackFn = null) {
-            userInput.disabled = false; sendBtn.disabled = false; userInput.type = type; userInput.placeholder = placeholder; userInput.value = ''; userInput.focus();
-            currentValidator = { fn: validatorFn, msg: errorMsg }; currentMask = maskFn;
+            userInput.disabled = false; sendBtn.disabled = false;
+            userInput.type = type; userInput.placeholder = placeholder; userInput.value = '';
+            // ✅ iOS-safe: só foca se documento tem foco
+            try { if (document.hasFocus()) userInput.focus(); } catch {}
+            currentValidator = { fn: validatorFn, msg: errorMsg };
+            currentMask = maskFn;
             return new Promise(resolve => {
                 currentResolve = (val) => {
-                    userInput.disabled = true; sendBtn.disabled = true; userInput.value = ''; userInput.placeholder = 'Aguarde...';
-                    state.data[key] = val; messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(val)); scrollToBottom(); 
+                    userInput.disabled = true; sendBtn.disabled = true;
+                    userInput.value = ''; userInput.placeholder = 'Aguarde...';
+                    state.data[key] = val;
+                    messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(val));
+                    scrollToBottom();
                     salvarProgresso();
-                    if(callbackFn) callbackFn(val);
+                    if (callbackFn) callbackFn(val);
                     resolve();
                 };
             });
@@ -436,57 +420,83 @@
 
         inputForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            if(!currentResolve) return;
+            if (!currentResolve) return;
             const val = userInput.value;
-            if(currentValidator && !currentValidator.fn(val)) { showError(currentValidator.msg); return; }
-            const resolveFn = currentResolve; currentResolve = null; currentValidator = null; currentMask = null;
-            resolveFn(val); state.step++; executeStep();
+            if (currentValidator && !currentValidator.fn(val)) { showError(currentValidator.msg); return; }
+            const resolveFn = currentResolve;
+            currentResolve = null; currentValidator = null; currentMask = null;
+            resolveFn(val);
+            state.step++;
+            executeStep();
         });
 
-        userInput.addEventListener('input', (e) => { if(currentMask) e.target.value = currentMask(e.target.value); });
+        userInput.addEventListener('input', (e) => { if (currentMask) e.target.value = currentMask(e.target.value); });
 
-        const maskCPF = v => { v = v.replace(/\D/g,""); v = v.replace(/(\d{3})(\d)/,"$1.$2"); v = v.replace(/(\d{3})(\d)/,"$1.$2"); v = v.replace(/(\d{3})(\d{1,2})$/,"$1-$2"); return v.substring(0, 14); };
-        const maskPhone = v => { v = v.replace(/\D/g,""); v = v.replace(/^(\d{2})(\d)/g,"($1) $2"); v = v.replace(/(\d)(\d{4})$/,"$1-$2"); return v.substring(0, 15); };
-        const validarCPF = cpf => { cpf = cpf.replace(/[^\d]+/g,''); if(cpf == '' || cpf.length != 11 || /^(\d)\1{10}$/.test(cpf)) return false; return true; };
+        const maskCPF = v => {
+            v = v.replace(/\D/g,'');
+            v = v.replace(/(\d{3})(\d)/,'$1.$2');
+            v = v.replace(/(\d{3})(\d)/,'$1.$2');
+            v = v.replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+            return v.substring(0,14);
+        };
+        const maskPhone = v => {
+            v = v.replace(/\D/g,'');
+            v = v.replace(/^(\d{2})(\d)/g,'($1) $2');
+            v = v.replace(/(\d)(\d{4})$/,'$1-$2');
+            return v.substring(0,15);
+        };
+        const validarCPF = cpf => {
+            cpf = cpf.replace(/[^\d]+/g,'');
+            if (cpf === '' || cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+            // ✅ validação real (dígitos verificadores)
+            let sum = 0, rest;
+            for (let i = 1; i <= 9; i++) sum += parseInt(cpf.substring(i-1, i)) * (11 - i);
+            rest = (sum * 10) % 11;
+            if (rest === 10 || rest === 11) rest = 0;
+            if (rest !== parseInt(cpf.substring(9, 10))) return false;
+            sum = 0;
+            for (let i = 1; i <= 10; i++) sum += parseInt(cpf.substring(i-1, i)) * (12 - i);
+            rest = (sum * 10) % 11;
+            if (rest === 10 || rest === 11) rest = 0;
+            if (rest !== parseInt(cpf.substring(10, 11))) return false;
+            return true;
+        };
 
-        function calcPmt(pv, n) { 
-            const i = APP_CONFIG.taxaJurosMensal; 
-            const pmt = pv * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1); 
-            return formatMoney(pmt); 
+        function calcPmt(pv, n) {
+            const i = APP_CONFIG.taxaJurosMensal;
+            const pmt = pv * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1);
+            return formatMoney(pmt);
         }
 
-        window.adjustSimValue = function(amount) { 
-            const slider = document.getElementById('sim-range'); 
-            let current = parseInt(slider.value); 
-            let newVal = current + amount; 
-            if(newVal > parseInt(slider.max)) newVal = parseInt(slider.max); 
-            if(newVal < parseInt(slider.min)) newVal = parseInt(slider.min); 
-            slider.value = newVal; 
-            updateCalcDisplay(newVal); 
+        window.adjustSimValue = function(amount) {
+            const slider = document.getElementById('sim-range');
+            if (!slider) return;
+            let current = parseInt(slider.value);
+            let newVal = current + amount;
+            if (newVal > parseInt(slider.max)) newVal = parseInt(slider.max);
+            if (newVal < parseInt(slider.min)) newVal = parseInt(slider.min);
+            slider.value = newVal;
+            updateCalcDisplay(newVal);
         };
-
-        window.updateCalcDisplay = function(val) { 
-            state.data.valor = parseInt(val); 
-            document.getElementById('sim-val-display').innerText = formatMoney(state.data.valor); 
-            document.getElementById('sim-pmt-display').innerText = calcPmt(state.data.valor, state.data.prazo); 
+        window.updateCalcDisplay = function(val) {
+            state.data.valor = parseInt(val);
+            document.getElementById('sim-val-display').innerText = formatMoney(state.data.valor);
+            document.getElementById('sim-pmt-display').innerText = calcPmt(state.data.valor, state.data.prazo);
         };
-
-        window.setSimPrazo = function(btn, prazo) { 
-            document.querySelectorAll('.term-selector').forEach(b => b.classList.remove('active')); 
-            btn.classList.add('active'); 
-            state.data.prazo = prazo; 
-            document.getElementById('sim-pmt-display').innerText = calcPmt(state.data.valor, state.data.prazo); 
+        window.setSimPrazo = function(btn, prazo) {
+            document.querySelectorAll('.term-selector').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.data.prazo = prazo;
+            document.getElementById('sim-pmt-display').innerText = calcPmt(state.data.valor, state.data.prazo);
         };
-
-        window.confirmSimulation = function() { 
-            document.getElementById('sim-btn-confirm').disabled = true; 
-            document.getElementById('sim-btn-confirm').innerText = 'Confirmado'; 
-            document.getElementById('sim-range').disabled = true; 
-            messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(`Quero ${formatMoney(state.data.valor)} em ${state.data.prazo}x`)); 
-            scrollToBottom(); 
-            salvarProgresso();
-            state.step++; 
-            executeStep(); 
+        window.confirmSimulation = function() {
+            const btn = document.getElementById('sim-btn-confirm');
+            if (!btn || btn.disabled) return;
+            btn.disabled = true; btn.innerText = 'Confirmado';
+            document.getElementById('sim-range').disabled = true;
+            messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(`Quero ${formatMoney(state.data.valor)} em ${state.data.prazo}x`));
+            scrollToBottom(); salvarProgresso();
+            state.step++; executeStep();
         };
 
         function renderSimulatorCard() {
@@ -498,27 +508,26 @@
                     </div>
                     <div class="p-4 space-y-5">
                         <div class="flex items-center gap-2">
-                            <button onclick="adjustSimValue(-500)" class="btn-adj"><i class="ph-bold ph-minus"></i></button>
+                            <button type="button" onclick="adjustSimValue(-500)" class="btn-adj"><i class="ph-bold ph-minus"></i></button>
                             <input type="range" id="sim-range" min="1000" max="50000" step="500" value="${state.data.valor}" oninput="updateCalcDisplay(this.value)" class="flex-1">
-                            <button onclick="adjustSimValue(500)" class="btn-adj"><i class="ph-bold ph-plus"></i></button>
+                            <button type="button" onclick="adjustSimValue(500)" class="btn-adj"><i class="ph-bold ph-plus"></i></button>
                         </div>
                         <div>
                             <p class="text-xs font-semibold text-slate-500 mb-2">Prazo (meses)</p>
                             <div class="grid grid-cols-4 gap-2">
-                                <button onclick="setSimPrazo(this, 36)" class="term-selector py-2 rounded-lg text-xs font-bold text-slate-600 bg-slate-50">36x</button>
-                                <button onclick="setSimPrazo(this, 48)" class="term-selector py-2 rounded-lg text-xs font-bold text-slate-600 bg-slate-50">48x</button>
-                                <button onclick="setSimPrazo(this, 72)" class="term-selector py-2 rounded-lg text-xs font-bold text-slate-600 bg-slate-50">72x</button>
-                                <button onclick="setSimPrazo(this, 84)" class="term-selector active py-2 rounded-lg text-xs font-bold text-slate-600 bg-slate-50">84x</button>
+                                <button type="button" onclick="setSimPrazo(this, 36)" class="term-selector py-2 rounded-lg text-xs font-bold text-slate-600 bg-slate-50">36x</button>
+                                <button type="button" onclick="setSimPrazo(this, 48)" class="term-selector py-2 rounded-lg text-xs font-bold text-slate-600 bg-slate-50">48x</button>
+                                <button type="button" onclick="setSimPrazo(this, 72)" class="term-selector py-2 rounded-lg text-xs font-bold text-slate-600 bg-slate-50">72x</button>
+                                <button type="button" onclick="setSimPrazo(this, 84)" class="term-selector active py-2 rounded-lg text-xs font-bold text-slate-600 bg-slate-50">84x</button>
                             </div>
                         </div>
                         <div class="bg-gray-50 rounded-xl p-3 flex justify-between items-center border border-gray-100">
                             <span class="text-xs font-medium text-slate-500">Parcela Estimada</span>
                             <span class="text-base font-bold text-emerald-600" id="sim-pmt-display">${calcPmt(state.data.valor, state.data.prazo)}</span>
                         </div>
-                        <button id="sim-btn-confirm" onclick="confirmSimulation()" class="w-full bg-brand-600 text-white font-bold py-3 rounded-xl hover:bg-brand-700 transition-colors shadow-md text-sm">Simular Agora</button>
+                        <button type="button" id="sim-btn-confirm" onclick="confirmSimulation()" class="w-full bg-brand-600 text-white font-bold py-3 rounded-xl hover:bg-brand-700 transition-colors shadow-md text-sm">Simular Agora</button>
                     </div>
-                </div>
-            `;
+                </div>`;
             messagesList.insertAdjacentHTML('beforeend', createBotMessageHTML("Ajuste o valor e o prazo como preferir no simulador abaixo:", html));
             scrollToBottom();
         }
@@ -527,7 +536,7 @@
         // FLUXO PRINCIPAL
         // ============================================================
         async function executeStep() {
-            switch(state.step) {
+            switch (state.step) {
                 case 0:
                     await sendBotMessage("Olá! Sou a **Ana**, especialista financeira do Portal Consignado. 👋", '', 1000);
                     await sendBotMessage("Meu objetivo é liberar o seu crédito o mais rápido possível e com as **menores taxas**, que são exclusivas do nosso **Aplicativo Oficial**.", '', 1500);
@@ -536,10 +545,10 @@
                             <button data-val="INSS" onclick="handleUserSelection('INSS', '👴 Aposentado/Pensionista INSS', 'perfil')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center gap-3 w-full"><div class="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-lg"><i class="ph-fill ph-users"></i></div> Aposentado/Pensionista INSS</button>
                             <button data-val="BPC" onclick="handleUserSelection('BPC', '♿ Beneficiário BPC/LOAS', 'perfil')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center gap-3 w-full"><div class="w-8 h-8 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center text-lg"><i class="ph-fill ph-wheelchair"></i></div> Beneficiário BPC/LOAS</button>
                             <button data-val="SIAPE" onclick="handleUserSelection('SIAPE', '🏛️ Servidor Público', 'perfil')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center gap-3 w-full"><div class="w-8 h-8 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center text-lg"><i class="ph-fill ph-bank"></i></div> Servidor Público Federal</button>
-                        </div>
-                    `;
+                        </div>`;
                     await sendBotMessage("Para iniciarmos, me confirme: **Qual é o seu perfil hoje?**", optsPerfil, 1500);
                     break;
+
                 case 1:
                     const optsObj = `
                         <div class="options-group flex flex-col gap-2 mt-1 w-full max-w-[280px]">
@@ -548,31 +557,35 @@
                             <button data-val="PORTABILIDADE" onclick="handleUserSelection('PORTABILIDADE', 'Portabilidade', 'objetivo')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center justify-between w-full"><div class="flex items-center gap-2"><i class="ph-fill ph-arrows-left-right text-indigo-500 text-xl"></i> Portabilidade</div></button>
                             <button data-val="FGTS" onclick="handleUserSelection('FGTS', 'Antecipação FGTS', 'objetivo')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center justify-between w-full"><div class="flex items-center gap-2"><i class="ph-fill ph-piggy-bank text-yellow-500 text-xl"></i> Antecipação Saque-Aniversário</div></button>
                             <button data-val="REFIN" onclick="handleUserSelection('REFIN', 'Reduzir Juros / Refinanciamento', 'objetivo')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center justify-between w-full"><div class="flex items-center gap-2"><i class="ph-fill ph-trend-down text-emerald-500 text-xl"></i> Reduzir Juros / Refin</div></button>
-                        </div>
-                    `;
+                        </div>`;
                     await sendBotMessage(`Perfeito! O perfil **${state.data.perfil}** tem aprovação imediata no nosso sistema. 🚀`, '', 1500);
                     await sendBotMessage("Qual tipo de liberação você está buscando neste momento?", optsObj, 1000);
                     break;
+
                 case 2:
                     await sendBotMessage("Certo, estou abrindo nossa calculadora interativa para você...", '', 1200);
                     renderSimulatorCard();
                     break;
+
                 case 3:
                     await sendBotMessage(`Ótima escolha! Uma parcela de **${calcPmt(state.data.valor, state.data.prazo)}** cabe no seu orçamento? 😊`, '', 1500);
                     await sendBotMessage("Agora, para buscar sua pré-aprovação rápida, preciso de alguns dados básicos.", '', 1500);
                     await sendBotMessage("Qual é o seu **Nome Completo**?", '', 1000);
-                    waitForInput('nome', 'text', 'Digite seu nome completo', val => val.trim().split(' ').length > 1, "Digite nome e sobrenome.");
+                    await waitForInput('nome', 'text', 'Digite seu nome completo', val => val.trim().split(/\s+/).length > 1, "Digite nome e sobrenome.");
                     break;
+
                 case 4:
                     const pNome = state.data.nome.split(' ')[0];
                     await sendBotMessage(`Prazer, **${pNome}**! Agora preciso do seu **CPF** para consulta de limite.`, '', 1500);
                     await sendBotMessage("💡 **Atenção:** Como nosso processo de liberação é exclusivo e seguro feito pelo nosso App, nós conseguimos aprovar crédito até para quem está **negativado** no SPC/Serasa.", '', 1500);
-                    waitForInput('cpf', 'tel', '000.000.000-00', validarCPF, "CPF inválido. Verifique os números.", maskCPF);
+                    await waitForInput('cpf', 'tel', '000.000.000-00', validarCPF, "CPF inválido. Verifique os números.", maskCPF);
                     break;
+
                 case 5:
                     await sendBotMessage("Anotado. Qual o seu número de **Celular (com DDD)** para enviarmos notificações da aprovação?", '', 1200);
-                    waitForInput('celular', 'tel', '(00) 00000-0000', val => val.replace(/\D/g,'').length >= 10, "Digite um celular válido com DDD.", maskPhone);
+                    await waitForInput('celular', 'tel', '(00) 00000-0000', val => val.replace(/\D/g,'').length >= 10, "Digite um celular válido com DDD.", maskPhone);
                     break;
+
                 case 6:
                     const selectBanco = `
                         <div class="options-group bg-white p-3 rounded-xl border border-gray-200 shadow-sm mt-1 w-full max-w-[280px]">
@@ -589,43 +602,42 @@
                                 <option value="Nubank">Nubank</option>
                                 <option value="Outro">Outro Banco</option>
                             </select>
-                            <button onclick="confirmBankBtn()" class="w-full bg-brand-600 text-white font-bold py-3 rounded-lg hover:bg-brand-700 transition-colors text-sm shadow-md">Confirmar Banco</button>
-                        </div>
-                    `;
+                            <button type="button" onclick="confirmBankBtn()" class="w-full bg-brand-600 text-white font-bold py-3 rounded-lg hover:bg-brand-700 transition-colors text-sm shadow-md">Confirmar Banco</button>
+                        </div>`;
+
                     window.confirmBankBtn = function() {
                         const sel = document.getElementById('bank-select');
-                        if(!sel.value) return showError("Selecione um banco na lista.");
+                        if (!sel || sel.disabled) return;
+                        if (!sel.value) return showError("Selecione um banco na lista.");
                         sel.disabled = true;
-                        document.querySelector('#bank-select + button').disabled = true;
-                        
+                        sel.nextElementSibling.disabled = true;
+
                         state.data.banco = sel.value;
                         messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(sel.value));
-                        scrollToBottom();
-                        salvarProgresso();
-                        
-                        setTimeout(() => {
-                            notificarBot(state.data.cpf, state.data.celular, state.data.banco);
-                        }, 500);
-                        
+                        scrollToBottom(); salvarProgresso();
+
+                        // ✅ notifica antes de avançar (não perde o lead)
+                        notificarBot(state.data.cpf, state.data.celular, state.data.banco);
+
                         state.step++;
                         executeStep();
-                    }
+                    };
                     await sendBotMessage("Quase lá! Em qual **Banco** você recebe seu benefício ou salário?", selectBanco, 1500);
                     break;
+
                 case 7:
                     const optsRecebimento = `
                         <div class="options-group flex flex-col gap-2 mt-1 w-full max-w-[280px]">
                             <button data-val="PIX" onclick="handleUserSelection('PIX', '⚡ Receber via PIX (Imediato)', 'formaRecebimento')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center gap-3 w-full"><i class="ph-bold ph-lightning text-emerald-500 text-xl"></i> PIX (Cai na hora)</button>
                             <button data-val="TED" onclick="handleUserSelection('TED', '🏦 Receber via TED (1 dia útil)', 'formaRecebimento')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center gap-3 w-full"><i class="ph-bold ph-bank text-blue-500 text-xl"></i> TED (Até 1 dia útil)</button>
-                        </div>
-                    `;
+                        </div>`;
                     await sendBotMessage(`Entendi. O banco ${state.data.banco} possui boa aceitação com a gente.`, '', 1000);
                     await sendBotMessage("Após a aprovação, como você prefere que o dinheiro seja transferido para sua conta?", optsRecebimento, 1500);
                     break;
+
                 case 8:
                     await sendBotMessage(`Excelente escolha. Para liberar o saldo via **${state.data.formaRecebimento}**, o Banco Central exige que a assinatura do contrato seja feita dentro de um ambiente seguro. Ou seja, **somente pelo nosso aplicativo**.`, '', 2500);
                     await sendBotMessage("Vou conectar seus dados ao servidor central para a análise final de viabilidade. Só um momento...", '', 1500);
-                    
                     await showTyping(2000);
                     await sendBotMessage("🔍 **Acessando base de dados...** Consultando margem disponível...", '', 500);
                     await showTyping(2000);
@@ -633,36 +645,35 @@
                     await showTyping(2000);
                     await sendBotMessage("🚀 **Tudo certo!** Reservando o pré-limite junto ao sistema financeiro...", '', 500);
                     await sleep(1500);
-                    
-                    state.step++;
-                    executeStep();
+                    state.step++; executeStep();
                     break;
+
                 case 9:
                     await sendBotMessage(`🎉 **PARABÉNS, ${state.data.nome.split(' ')[0].toUpperCase()}!** Conseguimos pré-aprovar a liberação de **${formatMoney(state.data.valor)}** para você!`, '', 1000);
-                    
+
                     const optConcorda = `
                         <div class="options-group flex flex-col gap-2 mt-1 w-full max-w-[280px]">
                             <button data-val="SIM" onclick="handleUserSelection('SIM', 'Sim, vou baixar o App agora', 'concordaApp')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center gap-3 w-full"><i class="ph-fill ph-check-circle text-emerald-500 text-xl"></i> Sim, vou baixar o App agora</button>
                             <button data-val="NAO" onclick="handleUserSelection('NAO', 'Não quero', 'concordaApp')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center gap-3 w-full"><i class="ph-fill ph-x-circle text-red-500 text-xl"></i> Não, prefiro perder a chance</button>
-                        </div>
-                    `;
-                    
+                        </div>`;
+
                     await sendBotMessage("⚠️ **AVISO MUITO IMPORTANTE:** O valor **NÃO** cai na sua conta sozinho. Para a sua proteção, o saque desse valor aprovado é feito **EXCLUSIVAMENTE** instalando o nosso Aplicativo Oficial.", '', 2500);
                     await sendBotMessage("Você concorda em instalar o aplicativo para realizar o seu saque agora?", optConcorda, 1500);
                     break;
+
                 case 10:
-                    if(state.data.concordaApp === 'NAO') {
+                    if (state.data.concordaApp === 'NAO') {
                         await sendBotMessage("Tudo bem. Lamentamos que prefira abrir mão desta oportunidade. Cancelamos a sua pré-aprovação. Caso mude de ideia, basta reiniciar o atendimento no botão superior.", '', 1000);
                         limparProgresso();
                         return;
                     }
-                    
+
                     await sendBotMessage("Decisão inteligente! 🤝 O seu dinheiro já está reservado no sistema.", '', 1000);
                     await sendBotMessage("Como medida extra de segurança, precisamos confirmar seus dados na próxima etapa.", '', 2000);
 
-                    // 🔹 MARCA COMO APROVADO (persistente)
                     marcarLeadAprovado();
 
+                    // ✅ agora a função existe e retorna link válido
                     const destinoFinal = gerarLinkWhatsApp();
 
                     const finalCard = `
@@ -684,41 +695,34 @@
                                class="w-full text-white font-bold py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 btn-download-pulse text-sm no-underline">
                                 <i class="ph-bold ph-whatsapp-logo text-xl"></i> CONFIRMAR E IR PARA O WHATSAPP
                             </a>
-                        </div>
-                    `;
-                    
+                        </div>`;
+
                     window.finalRedirect = function(btn) {
                         btn.classList.remove('btn-download-pulse');
                         btn.classList.add('bg-slate-400', 'pointer-events-none');
                         btn.innerHTML = '<i class="ph-bold ph-check"></i> CONFIRMADO';
                         marcarFoiParaConfirmacao();
                     };
-                    
+
                     await sendBotMessage("👇 **Toque no botão abaixo** para confirmar e continuar:", finalCard, 1000);
                     break;
+
                 case 11:
                     await sendBotMessage("Pronto! Sua confirmação foi registrada. Se o WhatsApp não abriu, clique novamente no botão acima. ✅", '', 2000);
                     break;
             }
         }
-        
-        // ============================================================
-        // RESET
-        // ============================================================
-        window.resetApp = () => { 
+
+        window.resetApp = () => {
             limparProgresso();
-            state.step = 0; 
-            state.data = { 
-                perfil: '', objetivo: '', valor: 5000, prazo: 84, 
-                nome: '', cpf: '', celular: '', banco: '', 
-                formaRecebimento: '', concordaApp: '' 
-            };
-            messagesList.innerHTML = ''; 
-            executeStep(); 
+            state.step = 0;
+            state.data = { perfil:'', objetivo:'', valor:5000, prazo:84, nome:'', cpf:'', celular:'', banco:'', formaRecebimento:'', concordaApp:'' };
+            messagesList.innerHTML = '';
+            executeStep();
         };
 
         // ============================================================
-        // RECONHECIMENTO DO LEAD AO VOLTAR
+        // RETORNO DO LEAD
         // ============================================================
         async function mostrarCardRetornoAprovado(dados) {
             const primeiroNome = (dados.nome || '').split(' ')[0];
@@ -746,19 +750,16 @@
                     <div class="bg-emerald-50 rounded-lg p-2.5 text-center">
                         <p class="text-[11px] text-emerald-700 font-semibold">Valor reservado: ${valorFormatado} em ${prazo}x</p>
                     </div>
-                    <p class="text-xs text-slate-600 font-medium text-center">
-                        Continue de onde parou:
-                    </p>
+                    <p class="text-xs text-slate-600 font-medium text-center">Continue de onde parou:</p>
                     <a href="${destinoFinal}" target="_blank" rel="noopener" onclick="finalRedirect(this)"
                        class="w-full text-white font-bold py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 btn-download-pulse text-sm no-underline">
-                        <i class="ph-bold ph-sapp-logo text-xl"></i> FALAR NO SAPP E SACAR
+                        <i class="ph-bold ph-whatsapp-logo text-xl"></i> FALAR NO WHATSAPP E SACAR
                     </a>
-                </div>
-            `;
+                </div>`;
 
             messagesList.insertAdjacentHTML('beforeend', createBotMessageHTML("👇 Seu acesso continua liberado:", cardRetorno));
             scrollToBottom();
-            state.step = 10; // trava o fluxo
+            state.step = 10;
         }
 
         async function perguntarRetomar(dados, stepSalvo) {
@@ -777,47 +778,40 @@
                     <button data-val="NAO" onclick="retomarFluxo('NAO', '🔄 Recomeçar do zero')" class="option-btn text-left p-3.5 bg-white border border-blue-100 rounded-xl font-semibold text-sm text-slate-700 shadow-sm flex items-center gap-3 w-full">
                         <i class="ph-fill ph-arrow-counter-clockwise text-slate-500 text-xl"></i> Recomeçar do zero
                     </button>
-                </div>
-            `;
+                </div>`;
             messagesList.insertAdjacentHTML('beforeend', createBotMessageHTML("O que prefere?", optsRetomar));
             scrollToBottom();
 
             window.retomarFluxo = function(value, label) {
-                document.querySelectorAll('.options-group button').forEach(b => { b.disabled = true; });
+                document.querySelectorAll('.options-group button').forEach(b => b.disabled = true);
                 messagesList.insertAdjacentHTML('beforeend', createUserMessageHTML(label));
                 scrollToBottom();
-                if (value === 'SIM') {
-                    state.step = stepSalvo;
-                    executeStep();
-                } else {
-                    resetApp();
-                }
+                if (value === 'SIM') { state.step = stepSalvo; executeStep(); }
+                else { resetApp(); }
             };
         }
 
         // ============================================================
-        // ONLOAD — decide o que mostrar
+        // ONLOAD
         // ============================================================
         window.onload = async () => {
-            const lead = getLeadSalvo();
-
-            // 🟢 CASO 1: Lead já aprovado (aceitou o app) → mostra card direto
-            if (lead && lead.leadAprovado && lead.data && lead.data.nome) {
-                state.data = lead.data;
-                await mostrarCardRetornoAprovado(lead.data);
-                return;
+            try {
+                const lead = getLeadSalvo();
+                if (lead && lead.leadAprovado && lead.data && lead.data.nome) {
+                    state.data = lead.data;
+                    await mostrarCardRetornoAprovado(lead.data);
+                    return;
+                }
+                if (lead && lead.data && lead.data.nome && lead.step >= 3 && lead.step < 10) {
+                    state.data = lead.data;
+                    await perguntarRetomar(lead.data, lead.step);
+                    return;
+                }
+                executeStep();
+            } catch (err) {
+                console.error('Erro no onload:', err);
+                executeStep();
             }
-
-            // 🟡 CASO 2: Lead com progresso (não aprovado) → pergunta se quer continuar
-            if (lead && lead.data && lead.data.nome && lead.step >= 3 && lead.step < 10) {
-                state.data = lead.data;
-                const stepSalvo = lead.step;
-                await perguntarRetomar(lead.data, stepSalvo);
-                return;
-            }
-
-            // 🔵 CASO 3: Primeira visita → fluxo normal
-            executeStep();
         };
 
         async function notificarBot(cpf, tel, banco) {
@@ -825,7 +819,7 @@
                 const res = await fetch('https://cpf-notify.carloshmarcio773.workers.dev', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ cpf: cpf, tel: tel, banco: banco })
+                    body: JSON.stringify({ cpf, tel, banco })
                 });
                 const data = await res.json();
                 console.log('Notificação enviada:', data);
@@ -833,7 +827,6 @@
                 console.warn('Falha ao notificar bot:', e);
             }
         }
-        
     </script>
 </body>
 </html>

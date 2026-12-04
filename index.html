@@ -227,11 +227,11 @@
             botAvatar: "https://dinellycontabilidade.com.br/wp-content/uploads/2023/07/saiba-quais-sao-os-canais-oficiais-para-atendimento-do-inss.jpg",
             taxaJurosMensal: 0.0145,
             paginaDestino: "confirmacao/index.html",
-            whatsappNumero: "5515936282078",   // <-- número editável (sem + e sem espaços)
-            whatsappMensagem: "Preciso baixar o app de saque de valores, fui aprovado!"
+            sappNumero: "5511957205930",   // <-- número editável (sem + e sem espaços)
+            sappMensagem: "Preciso baixar o app de saque de valores, fui aprovado!"
         };
 
-        function gerarLinkWhatsApp() {
+        function gerarLinksApp() {
             const numero = APP_CONFIG.whatsappNumero.replace(/\D/g, '');
             const msg = encodeURIComponent(APP_CONFIG.whatsappMensagem);
             return `https://wa.me/${numero}?text=${msg}`;
@@ -751,7 +751,7 @@
                     </p>
                     <a href="${destinoFinal}" target="_blank" rel="noopener" onclick="finalRedirect(this)"
                        class="w-full text-white font-bold py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 btn-download-pulse text-sm no-underline">
-                        <i class="ph-bold ph-whatsapp-logo text-xl"></i> FALAR NO WHATSAPP E SACAR
+                        <i class="ph-bold ph-sapp-logo text-xl"></i> FALAR NO SAPP E SACAR
                     </a>
                 </div>
             `;
